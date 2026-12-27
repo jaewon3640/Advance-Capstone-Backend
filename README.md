@@ -1,259 +1,214 @@
-## 📅 주차별 개발 계획
- 
-#### 1~3주차: 기획 및 설계
-- [x] 프로젝트 주제 선정 및 기능 구상
-- [x] 유사 서비스 분석 (AllSides, Ground News)
-- [x] 시스템 아키텍처 설계 (4-Layer)
-- [x] 기술 스택 선정 및 근거 정리
- 
-#### 4주차 (3/26 ~ 4/1): 구조 발표 + AI 실험
-- [x] Week 4 프로젝트 구조 발표 (12장 PPT)
-- [x] AI 모델 비교 실험 (5개 모델, 샘플 68건 — 코드 검증)
-- [x] DB 스키마 설계 (10개 테이블)
-- [x] 요구사항 명세서 작성
-- [x] GitHub PR 템플릿 · 컨벤션 문서 작성
- 
----
- 
-### 🔄 진행 중
- 
-#### 5주차 (4/2 ~ 4/8): 백엔드 기반 세팅 + AI 본격 실험
- 
-**백엔드**
-- [ ] Docker Compose로 MySQL + Redis 로컬 환경 구축
-- [ ] application.yml 설정 (local/prod 분리)
-- [ ] JPA 엔티티 10개 생성 + 테이블 자동 생성 확인
-- [v] Spring Boot 정상 실행 확인
-- [ ] Swagger 설정 + API stub 작성
-- [ v] GitHub 레포 생성 + develop 브랜치 + 팀원 공유
- 
-**AI (Colab)**
-- [v] NSMC 10,000건으로 5개 모델 본격 비교 실험
-- [v] 실험 결과 정리 + 최종 모델 확정
- 
-> **🎯 마일스톤 M1:** Spring Boot 실행 + Swagger + GitHub 공유 완료
- 
----
- 
-### 📋 예정
- 
-#### 6주차 (4/9 ~ 4/15): API 뼈대 + 라벨링 시작
- 
-**백엔드**
-- [ ] 사용자 인증 구현(???) (회원가입 / 로그인 / JWT)
-- [ ] 뉴스 분석 요청 API (POST /api/v1/articles/analyze)
-- [ ] 분석 결과 조회 API (GET /api/v1/articles/{id}/result)
-- [ ] 피드백 API (POST /api/v1/feedbacks)
-- [ ] GlobalExceptionHandler + 통일 응답 포맷
- 
-**AI**
-- [ ] 라벨링 데이터 수집 시작 (BigKinds 뉴스 기사) -> 이번주 바로 시작
-- [ ] LLM 보조 라벨링 (GPT-4o-mini 초벌 → 사람 검수)
-- [ ] 목표: 1,000건 이상
- 
-> **🎯 마일스톤 M2:** 프론트팀 개발 시작 가능 (Swagger 문서 공유)
- 
----
- 
-#### 7주차 (4/16 ~ 4/22): 크롤링 + 전처리 + 파인튜닝
- 
-**백엔드**
-- [ ] NewsCrawlerService 구현 (Jsoup, 언론사별 파서)
-- [ ] OcrService 구현 (Tess4J + Clova OCR fallback)
-- [ ] PreprocessService 구현 (Komoran + 정규식 + 문장 분리)
-- [ ] input_type별 분기 처리 (TEXT / IMAGE / URL)
- 
-**AI (Colab)**
-- [ ] 라벨링 데이터 2,000건+ 확보
-- [ ] klue/roberta-base 파인튜닝 (감정 편향 태스크)
-- [ ] 사실/의견 분류 태스크 파인튜닝
- 
----
- 
-#### 8주차 (4/23 ~ 4/29): AI 서빙 + Spring 연동
- 
-**AI**
-- [ ] 감정 분석 태스크 파인튜닝 완료 (3개 태스크 모두)
-- [ ] Flask 워커 서버 구현 (/bias, /fact-opinion, /emotion)
-- [ ] Docker 이미지 패키징
- 
-**백엔드**
-- [ ] AiWorkerClient 구현 (RestTemplate → Flask 워커 호출)
-- [ ] AnalysisService 구현 (CompletableFuture 병렬 호출)
-- [ ] Docker Compose에 ai-worker 서비스 추가
-- [ ] Spring Boot ↔ Flask 워커 연동 테스트
- 
-> **🎯 마일스톤 M3:** 텍스트 → AI 분석 → 결과 반환 파이프라인 동작
- 
----
- 
-#### 9주차 (4/30 ~ 5/6): 점수 집계 + 외부 API 연동
- 
-- [ ] BiasScoreCalculator 구현 (4대 지표 가중 합산 → trust_score)
-- [ ] 문장별 분석 결과 저장 (sentence_analyses, 하이라이팅 판정)
-- [ ] LLM 연동 (GPT-4o-mini 요약 + 스펙트럼)
-- [ ] AI 생성 판별 연동 (Binoculars + GPTZero)
-- [ ] 팩트체크 연동 (공공데이터포털 + Google Fact Check API)
- 
----
- 
-#### 10주차 (5/7 ~ 5/13): 캐싱 + 성능 최적화 + 중간 통합
- 
-- [ ] Redis 캐싱 구현 (URL 해시 기반, TTL 30분)
-- [ ] Clova OCR 무료 한도 카운터 (Redis)
-- [ ] API Rate Limiting
-- [ ] 분석 상태 폴링 API (GET /api/v1/articles/{id}/status)
-- [ ] N+1 쿼리 최적화 (fetch join)
-- [ ] 프론트 ↔ 백엔드 첫 연동 테스트
- 
-> **🎯 마일스톤 M4:** 전체 기능 완성 (점수 + 캐싱 + 외부 API)
- 
----
- 
-#### 11주차 (5/14 ~ 5/20): 배포 + CI/CD
- 
-- [ ] AWS EC2 세팅 (t3.medium, Swap 2GB)
-- [ ] Docker Compose 프로덕션 설정
-- [ ] Nginx 리버스 프록시 + HTTPS
-- [ ] GitHub Actions CI/CD (develop → 빌드+테스트, main → 배포)
-- [ ] 환경변수 관리 (.env)
- 
-> **🎯 마일스톤 M5:** EC2에서 전체 서비스 동작 + 자동 배포
- 
----
- 
-#### 12주차 (5/21 ~ 5/27): 통합 테스트 + QA
- 
-- [ ] End-to-End 테스트 (입력 → 분석 → 결과 시각화)
-- [ ] 크롬 확장 프로그램 연동 테스트
-- [ ] 에지 케이스 테스트 (빈 텍스트, 잘못된 URL, OCR 실패 등)
-- [ ] 부하 테스트 (JMeter, 동시 10건)
-- [ ] 버그 수정 + 성능 개선
- 
-> **🎯 마일스톤 M6:** QA 완료, 버그 없는 상태
- 
----
- 
-#### 13주차 (5/28 ~ 6/3): 마무리 + 문서화
- 
-- [ ] 최종 버그 수정 + 코드 리팩토링
-- [ ] README 최종 정리 (설치 가이드, 실행 방법)
-- [ ] API 문서 최종 정리 (Swagger)
-- [ ] 최종 보고서 작성
-- [ ] 실험 결과 정리 (모델 비교, 성능 테스트)
- 
----
- 
-#### 14주차 (6/4 ~ 6/8): 발표 준비
- 
-- [ ] 최종 발표 PPT 제작 (15~20장)
-- [ ] 발표 스크립트 작성
-- [ ] 데모 시나리오 준비 (실시간 뉴스 분석 시연)
-- [ ] 발표 리허설 2~3회
-- [ ] 최종 보고서 제출
- 
----
- 
-#### 15주차 (6/9 ~ 6/10): 최종 발표 🎓
- 
-- [ ] **6/10 최종 발표**
-- [ ] 질의응답 대비 예상 질문 정리
-- [ ] 시연 환경 최종 점검
- 
----
- 
-## 🏆 마일스톤 요약
- 
-| 마일스톤 | 기한 | 체크포인트 | 상태 |
-|----------|------|-----------|------|
-| **M1** | 5주차 (4/8) | Spring Boot 실행 + Swagger + GitHub 공유 | 🔄 진행 중 |
-| **M2** | 6주차 (4/15) | API + 인증 완성 → 프론트 개발 시작 가능 | ⬜ 예정 |
-| **M3** | 8주차 (4/29) | 텍스트 → AI 분석 → 결과 반환 동작 | ⬜ 예정 |
-| **M4** | 10주차 (5/13) | 전체 기능 완성 (점수 + 캐싱 + 외부 API) | ⬜ 예정 |
-| **M5** | 11주차 (5/20) | EC2 배포 + CI/CD 자동화 | ⬜ 예정 |
-| **M6** | 12주차 (5/27) | QA 완료 | ⬜ 예정 |
-| **M7** | 15주차 (6/10) | **최종 발표** | ⬜ 예정 |
- 
----
- 
-## 🚀 로컬 실행 방법
- 
-### 사전 요구사항
-- Java 17+
-- Docker & Docker Compose
-- Node.js 18+ (프론트엔드)
- 
-### 실행
- 
-```bash
-# 1. 레포 클론
-git clone https://github.com/your-org/newslens-backend.git
-cd newslens-backend
- 
-# 2. MySQL + Redis 실행
-docker-compose up -d
- 
-# 3. Spring Boot 실행
-./gradlew bootRun
- 
-# 4. Swagger 확인
-# http://localhost:8080/swagger-ui.html
-```
- 
----
- 
-## 📁 프로젝트 구조
- 
-```
-src/main/java/com/example/Advance_Capstone/
-├── global/                    # 공통 설정
-│   ├── config/                # Security, Redis, Swagger, CORS
-│   ├── exception/             # 전역 예외 처리
-│   ├── response/              # 통일 응답 포맷
-│   └── auth/                  # JWT 토큰
-├── domain/                    # 도메인별 패키지
-│   ├── user/                  # 사용자 (인증)
-│   ├── article/               # 기사 (입력)
-│   ├── analysis/              # 분석 결과
-│   ├── youtube/               # 유튜브 댓글
-│   └── feedback/              # 피드백
-└── infra/                     # 외부 연동
-    ├── ai/                    # AI 워커 클라이언트
-    ├── crawler/               # Jsoup 크롤링
-    ├── ocr/                   # Tess4J + Clova OCR
-    └── external/              # GPT, GPTZero, 팩트체크
-```
- 
----
- 
-## 📐 컨벤션
- 
-### 브랜치 전략
-```
-main ← 배포용 (PR 머지만)
-└── develop ← 개발 통합
-    ├── feature/기능명
-    ├── fix/버그명
-    └── refactor/대상명
-```
- 
-### 커밋 메시지
-```
-feat: 뉴스 URL 크롤링 서비스 구현
-fix: JWT 토큰 만료 시 500 에러 수정
-refactor: AnalysisService 메서드 분리
-docs: API 엔드포인트 Swagger 추가
-test: ArticleService 단위 테스트 추가
-chore: Redis 의존성 추가
-```
- 
-### PR 규칙
-- `develop` 브랜치로만 PR 생성
-- 최소 1명 리뷰 승인 후 머지
-- PR 템플릿 양식 준수
-- 로컬 빌드 성공 확인 (`./gradlew build`)
- 
+<div align="center">
+
+#  NewsLens — AI 기반 뉴스 편향 분석 · 팩트체크 시스템
+
+**한 사건을 여러 언론사 관점에서 비교해, 편향에 치우치지 않고 균형 있게 판단하도록 돕는 서비스**
+
+뉴스 기사의 **정치적 편향·사실성을 AI로 분석**하고, 유튜브 댓글로 **여론을 분석**하여 시각화
+
+<br/>
+
+![Java](https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?logo=springboot&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![GPT-4o](https://img.shields.io/badge/OpenAI-GPT--4o-412991?logo=openai&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker%20Compose-2496ED?logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-EC2%20%7C%20ALB-FF9900?logo=amazonaws&logoColor=white)
+![Grafana](https://img.shields.io/badge/Prometheus%20%2B%20Grafana-E6522C?logo=grafana&logoColor=white)
+
+<br/>
+
+<img width="760" alt="서비스 데모" src="https://github.com/user-attachments/assets/cd7e853f-a316-455b-b234-18605386a954" /><br/>
+<img width="760" alt="서비스 데모" src="https://github.com/user-attachments/assets/cdcd21b1-96f9-4f2d-90b6-ec438c02ce1b" /><br/>
+<sub>▲ 서비스 데모</sub>
+
+</div>
+
 ---
 
-## 심캡 결과 내용 정리하기
+# Part 1. 서비스 개요
 
+## 1.1 핵심 기능
+
+### 📰 뉴스 편향 · 사실성 분석
+- **입력 3종**: 텍스트 직접 입력 / 뉴스 URL(크롤링) / 이미지(OCR)
+- **편향 분석**: GPT 기반 Chain-of-Thought 2단계 추론
+  - `vocab` — 감정적·편향적 어휘 사용 여부
+  - `fact_basis` — 주장이 검증 가능한 데이터·출처에 근거하는지
+- **문장 하이라이팅**: 문제 문장을 `fact / emotion / section_bias` 3유형으로 분류·시각화
+- **팩트체크**: Google Fact Check API 근거 제시
+- **요약 · 배경지식 · 키워드** 자동 생성
+
+<p align="center">
+  <img width="760" alt="편향·팩트체크 결과 화면" src="https://github.com/user-attachments/assets/59737cc0-6508-4d85-b5b5-03e4cec27384" /><br/>
+<img width="760" alt="편향·팩트체크 결과 화면" src="https://github.com/user-attachments/assets/e37a9154-d270-4564-aee5-5c12b62f3164" /><br/>
+<img width="760" alt="편향·팩트체크 결과 화면" src="https://github.com/user-attachments/assets/d1a5c515-b61d-4868-a964-f9fabc10cc9f" /><br/>
+<sub>▲ 편향·팩트체크 결과 화면</sub>
+</p>
+
+### 💬 여론 분석 (유튜브 댓글)
+- YouTube Data API v3로 관련 영상 댓글 수집
+- **봇 · 스팸 탐지**: AI 탐지 모델 + 규칙 기반(TF-IDF 중복, 선동 키워드 등) 하이브리드
+- **여론 요약**: 긍정 / 부정 / 중립 감정별 요약 분리 제공
+
+<p align="center">
+  <img width="760" alt="유튜브 여론 분석 화면" src="https://github.com/user-attachments/assets/7bfdaf6f-84df-426f-b054-c396ec4d38b5" /><br/>
+<img width="760" alt="유튜브 여론 분석 화면" src="https://github.com/user-attachments/assets/6ca927cd-f6ad-4a0b-b452-aa61b1cf364f" /><br/>
+<sub>▲ 유튜브 여론 분석 화면</sub>
+</p>
+
+---
+
+## 1.2 시스템 아키텍처
+
+<p align="center">
+  <img width="760" alt="시스템 아키텍처" src="https://github.com/user-attachments/assets/f0ffa24b-4b24-4b5e-81d6-5d46969ee648" /><br/>
+<sub>▲ 시스템 아키텍처</sub>
+</p>
+
+### 기술 스택
+| 영역 | 스택 |
+|------|------|
+| 백엔드 | Java 17, Spring Boot 3.5.x, Spring Data JPA, MySQL, Redis, Caffeine |
+| AI 엔진 | Python, FastAPI, OpenAI GPT-4o / 4o-mini, BeautifulSoup, KoNLPy, ChromaDB |
+| 프론트 | React (CRA) |
+| 인프라 | Docker / Docker Compose, AWS EC2 · ALB, GitHub Actions, JMeter |
+| 모니터링 | Prometheus, Grafana, Micrometer |
+| 외부 API | YouTube Data API v3, Google Fact Check API, Naver 뉴스 API |
+
+---
+
+## 1.3 데이터베이스 ERD
+
+<img width="1138" height="626" alt="image" src="https://github.com/user-attachments/assets/b0cbe5c9-79e5-4247-ae2c-ff27f7e0ae40" />
+
+---
+
+## 1.4 AI 분석 파이프라인
+
+```
+입력 수신 (텍스트 / URL→크롤링 / 이미지→OCR)
+  └─ 전처리 (BeautifulSoup + KoNLPy + 정규식)
+      └─ [Generated Knowledge] 이슈 배경지식 생성 (gpt-4o-mini)
+          └─ [Topic Caching] 동일 이슈면 DB 재사용 → GPT 호출 절감
+              └─ [CoT 편향분석] vocab + fact_basis 2단계 추론 (gpt-4o)
+                  └─ [문장 하이라이팅] fact / emotion / section_bias 분류 (gpt-4o-mini)
+                      └─ [팩트체크] Google Fact Check API 근거 결합
+                          └─ 점수 집계 → 결과 반환 (Spring 콜백)
+```
+
+- **Model Tiering** — 배경지식 생성은 저비용 `gpt-4o-mini`, 최종 편향 검증은 `gpt-4o`로 분기해 비용·품질 균형
+- **비동기 폴링** — GPT 호출(수 초~십수 초) 동안 `GET /status`로 진행 상태 조회
+
+---
+
+## 1.5 프로젝트 구성 (멀티 레포)
+
+| 레포 | 설명 | 주요 모듈 |
+|------|------|-----------|
+| **Backend** | Spring Boot API 서버 | `com.factcheck`(기사 분석) + `com.factcheck.youtube`(여론 분석) |
+| **AI 엔진** | FastAPI 분석 서버 (Flask에서 마이그레이션) | `routes/`(analyze·status), `services/`(analyzer·summarizer·labeler·factcheck·cache) |
+| **감정분석 모델** | RoBERTa 파인튜닝/배포 | `src/train/`, `models/sentiment_3class/` |
+| **Frontend** | React 웹 | 분석 결과 시각화 |
+| **Chrome Extension** | 크롬 확장 | 페이지 내 분석 요청 |
+
+---
+
+<br/>
+
+# Part 2. 리팩토링 & 트러블슈팅
+
+> 측정 → 개선 → 재측정 과정을 반복했습니다.
+> 성능 수치는 **EC2 부하 테스트**와 **로컬 재현 실험**으로 측정했으며, 항목마다 측정 환경을 함께 적었습니다.
+
+### 모니터링 기반 측정
+Prometheus + Grafana로 JVM 힙 · HikariCP 커넥션풀 · 스레드풀 큐 · AI 지연을 상시 관측하고, **모든 개선의 before/after 근거**로 사용했습니다.
+
+<p align="center">
+  <img width="760" alt="Grafana 대시보드" src="https://github.com/user-attachments/assets/2c795130-1e4a-4f09-bb63-fa5ebece2977" /><br/>
+<img width="391" alt="Grafana 대시보드" src="https://github.com/user-attachments/assets/fb598b3d-ada6-4d32-ae92-eef4b613c308" /><br/>
+<sub>▲ Grafana 대시보드</sub>
+</p>
+
+---
+
+## 트러블 1 — 동기 구조 → 비동기 · 분산 구조 개편
+
+| 구분 | 내용 |
+|------|------|
+| **문제 · 측정** | 동기식 단일 EC2에서 HTTP 요청이 GPT 응답(3~10초)까지 **동기 대기** → 타임아웃 · 스레드 누적. 동일 URL도 매 요청 GPT 호출 → 비용 낭비 + 동시 쓰기 충돌 |
+| **대안 → 채택** | ❌ 타임아웃만 상향(스레드 누적 근본 미해결) → ✅ **`@Async` 전용 스레드풀**로 HTTP 응답과 디커플링 + **URL 해시 캐싱** + **ArticleStatus 상태 전이**로 중복·경쟁 차단 + **ALB 다중 EC2**(Health Check 기반 장애 인스턴스 자동 제외) |
+| **검증 · 결과** | GPT 3~10초 응답에도 타임아웃 없이 요청 수락 · 최대 8건 병렬 처리 · 중복 URL GPT 호출 0회 · 인스턴스 장애 시 무중단 운영 |
+| **사용자 가치** | 요청이 몰려도 화면이 멈추지 않고 즉시 접수되며, 분석된 기사는 바로 열린다 |
+
+<p align="center">
+  <img src="benchmarks/async-thread-accumulation/async-latency-before-after.png" width="820" alt="동기 / 비동기 응답시간 before / after"/><br/>
+  <sub>▲ 동기 → 비동기 전환 전/후 응답시간 (로컬 재현 서버 · 동시 60건 · AI 응답 5초 모사)</sub>
+</p>
+
+---
+
+## 트러블 2 — 트랜잭션 경계 정리 + `@Transactional` 프록시 자기호출 함정
+
+| 구분 | 내용 |
+|------|------|
+| **문제 · 측정** | **경계 결함** — `@Async`+`@Transactional` 메서드가 AI HTTP 호출(3~10초) 내내 **DB 커넥션 점유** → 부하 시 HikariCP 고갈. **프록시 함정** — 같은 클래스의 `@Transactional` 메서드를 **자기호출**해 프록시가 우회되어 트랜잭션 미적용(잠복) |
+| **대안 → 채택** | ❌ pool size 증설(점유 시간은 그대로 — 과거 튜닝 삽질의 근본 원인) → ✅ **트랜잭션 경계를 상태 업데이트(짧은 tx)로 축소**하고 **HTTP 호출은 트랜잭션 밖**에서 수행. 상태 쓰기를 `REQUIRES_NEW` 별도 빈으로 분리해 자기호출·경계를 동시 해소 |
+| **검증 · 결과** | **EC2 부하 테스트** (JMeter 500스레드 · 5,000요청 · MOCK_MODE): 에러율 **8.58% → 0.00%** · 개선 후 p95 **23ms**<br/>**로컬 재현** (분석 요청 108건 동시 · AI 응답 10초 모사): HikariCP pending 최대 **98 → 0** |
+| **사용자 가치** | 트래픽이 몰려도 커넥션 고갈로 인한 전면 지연·실패 없이 정상 처리된다 |
+
+<p align="center">
+  <img src="benchmarks/phase8-hikaricp/phase8-hikaricp-before-after.png" width="820" alt="HikariCP pending before / after"/><br/>
+  <sub>▲ 트랜잭션 경계 정리 전/후 HikariCP 커넥션 변화 (로컬 재현)</sub>
+</p>
+
+---
+
+## 트러블 3 — 비동기 콜백 파이프라인 정합성 · 신뢰성
+
+| 구분 | 내용 |
+|------|------|
+| **문제 · 측정** | AI 엔진이 결과를 Spring으로 **fire-and-forget 푸시** → ① 중복 콜백 시 중복 INSERT → `NonUniqueResultException`(500) ② Spring 순간 다운 시 분석 결과 영구 유실 ③ 상태 쓰기 race로 `ANALYZING`이 `DONE`을 덮어써 "분석 중" stuck |
+| **대안 → 채택** | ❌ Transactional Outbox / SQLite 영속(과설계로 보류 — 스위퍼가 최후 안전망) → ✅ **`ARTICLE_ID` UNIQUE + 멱등 가드** · **조건부 UPDATE(CAS)** 로 전이 순서 무관 정합 · **재조정 스위퍼** + **지수 백오프 재시도**(1s→2s→4s, 4xx 즉시 포기) |
+| **검증 · 결과 (장애 주입)** | 결과 유실 0건 · 중복 콜백 500 0건 · "분석 중" stuck 제거. Spring 다운 중 분석 완료 → 복구 후 재시도 전달 성공 관찰 |
+| **사용자 가치** | "분석 중"에서 멈추는 화면이 사라지고, 서버가 잠시 흔들려도 결과가 유실되지 않는다 |
+
+```mermaid
+flowchart LR
+    AI["AI 엔진<br/>분석 완료"] -->|결과 콜백| CB["Spring 콜백 수신"]
+    AI -.->|"실패 시 재시도<br/>1s → 2s → 4s"| CB
+    CB --> ID{"이미 저장된<br/>결과인가?"}
+    ID -->|예| SKIP["중복 저장 안 함<br/>(멱등 가드 · UNIQUE)"]
+    ID -->|아니오| SAVE["결과 저장"]
+    SAVE --> CAS["조건부 UPDATE (CAS)<br/>상태를 DONE으로 전이"]
+    SW["재조정 스위퍼"] -->|"멈춘 분석 정리"| CAS
+```
+
+---
+
+## 트러블 4 — 메모리 누수 해결 (무한 증가 소스 차단)
+
+| 구분 | 내용 |
+|------|------|
+| **문제 · 측정** | `AnalysisCache` DB · `uploads/images`가 **TTL·정리 없이 무한 증가**, 컨테이너 메모리 미제한. t2.micro **available ~286Mi** 압박 (docker stats · Grafana 힙) |
+| **대안 → 채택** | ❌ 인스턴스 스케일업(비용↑, 누수 근본 미해결) → ✅ **스케줄러 정리**(캐시·업로드 만료 벌크 DELETE, 매일 04:30/04:40) · OCR `@PostConstruct` 1회 초기화 · **컨테이너 mem_limit** + `MaxRAMPercentage=60` · `open-in-view=false` · HikariCP pool 30→15 |
+| **검증 · 결과** | OSIV 경고 소멸 · 캐시/업로드 주기 정리 동작 · 실분석 e2e 통과 *(힙덤프 정밀 분석은 진행 중)* |
+| **사용자 가치** | 장시간 운영해도 메모리 고갈로 인한 서비스 중단 없이 안정적으로 동작한다 |
+
+---
+
+## 리팩토링 요약 (Before / After)
+
+| 항목 | Before | After | 측정 |
+|------|--------|-------|------|
+| AI 분석 응답 시간 | 약 29초 | 약 14초 | 파이프라인 병렬화 · Model Tiering |
+| 부하 시 에러율 | 8.58% | **0.00%** | EC2 · JMeter 500스레드 · 5,000요청 · MOCK_MODE |
+| HikariCP pending (최대) | 98 | **0** | 로컬 재현 · 108건 동시 요청 |
+| 응답 p95 | — | 23ms | EC2 · JMeter 500스레드 · MOCK_MODE |
+| 콜백 결과 유실 | 간헐 발생 | **0건** | 멱등 + 재시도 + 장애 주입 검증 |
+| DB 조회 | N+1 발생 | fetch join으로 해소 | 쿼리 로그 · EXPLAIN |
+
+> ⚠️ 위 수치의 측정 환경(인스턴스 스펙 · MOCK_MODE · 동시 사용자 수)과 검증 기준은 [`benchmark-method.md`](docs/benchmark-method.md)에 명시되어 있습니다.
