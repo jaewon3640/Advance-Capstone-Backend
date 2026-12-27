@@ -10,7 +10,8 @@
 
 ![Java](https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?logo=springboot&logoColor=white)
-![Python](https://img.shields.io/badge/Python-Flask-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![GPT-4o](https://img.shields.io/badge/OpenAI-GPT--4o-412991?logo=openai&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
@@ -20,17 +21,11 @@
 
 <br/>
 
-<!-- 📷 서비스 데모 GIF 자리 → docs/images/demo.gif -->
-<img src="docs/images/demo.gif" width="760" alt="NewsLens 서비스 데모"/>
-<br/>
-<sub>▲ 서비스 데모 — <img width="2302" height="1327" alt="image" src="https://github.com/user-attachments/assets/cd7e853f-a316-455b-b234-18605386a954" />
-<img width="2505" height="1550" alt="image" src="https://github.com/user-attachments/assets/cdcd21b1-96f9-4f2d-90b6-ec438c02ce1b" />
-
-</sub>
+<img width="760" alt="서비스 데모" src="https://github.com/user-attachments/assets/cd7e853f-a316-455b-b234-18605386a954" /><br/>
+<img width="760" alt="서비스 데모" src="https://github.com/user-attachments/assets/cdcd21b1-96f9-4f2d-90b6-ec438c02ce1b" /><br/>
+<sub>▲ 서비스 데모</sub>
 
 </div>
-
----
 
 ---
 
@@ -48,12 +43,10 @@
 - **요약 · 배경지식 · 키워드** 자동 생성
 
 <p align="center">
-  <img src="docs/images/analysis-result.png" width="720" alt="편향·팩트체크 분석 결과 화면"/><br/>
-  <sub>▲ 편향·팩트체크 결과 화면 —<img width="1655" height="1592" alt="image" src="https://github.com/user-attachments/assets/59737cc0-6508-4d85-b5b5-03e4cec27384" />
-    <img width="1512" height="547" alt="image" src="https://github.com/user-attachments/assets/e37a9154-d270-4564-aee5-5c12b62f3164" />
-    <img width="1615" height="730" alt="image" src="https://github.com/user-attachments/assets/d1a5c515-b61d-4868-a964-f9fabc10cc9f" />
-
-</sub>
+  <img width="760" alt="편향·팩트체크 결과 화면" src="https://github.com/user-attachments/assets/59737cc0-6508-4d85-b5b5-03e4cec27384" /><br/>
+<img width="760" alt="편향·팩트체크 결과 화면" src="https://github.com/user-attachments/assets/e37a9154-d270-4564-aee5-5c12b62f3164" /><br/>
+<img width="760" alt="편향·팩트체크 결과 화면" src="https://github.com/user-attachments/assets/d1a5c515-b61d-4868-a964-f9fabc10cc9f" /><br/>
+<sub>▲ 편향·팩트체크 결과 화면</sub>
 </p>
 
 ### 💬 여론 분석 (유튜브 댓글)
@@ -62,19 +55,18 @@
 - **여론 요약**: 긍정 / 부정 / 중립 감정별 요약 분리 제공
 
 <p align="center">
-  <sub>▲ 유튜브 여론 분석 화면 — <img width="1075" height="1145" alt="image" src="https://github.com/user-attachments/assets/7bfdaf6f-84df-426f-b054-c396ec4d38b5" />
-    <img width="1392" height="645" alt="image" src="https://github.com/user-attachments/assets/6ca927cd-f6ad-4a0b-b452-aa61b1cf364f" />
-
-</sub>
+  <img width="760" alt="유튜브 여론 분석 화면" src="https://github.com/user-attachments/assets/7bfdaf6f-84df-426f-b054-c396ec4d38b5" /><br/>
+<img width="760" alt="유튜브 여론 분석 화면" src="https://github.com/user-attachments/assets/6ca927cd-f6ad-4a0b-b452-aa61b1cf364f" /><br/>
+<sub>▲ 유튜브 여론 분석 화면</sub>
 </p>
+
 ---
 
 ## 1.2 시스템 아키텍처
 
 <p align="center">
-  <img src="docs/images/architecture.png" width="820" alt="시스템 아키텍처 다이어그램"/><br/>
-  <sub>▲ 시스템 아키텍처 —<img width="783" height="587" alt="image" src="https://github.com/user-attachments/assets/f0ffa24b-4b24-4b5e-81d6-5d46969ee648" />
-</sub>
+  <img width="760" alt="시스템 아키텍처" src="https://github.com/user-attachments/assets/f0ffa24b-4b24-4b5e-81d6-5d46969ee648" /><br/>
+<sub>▲ 시스템 아키텍처</sub>
 </p>
 
 ### 기술 스택
@@ -92,10 +84,6 @@
 ## 1.3 데이터베이스 ERD
 
 <img width="1138" height="626" alt="image" src="https://github.com/user-attachments/assets/b0cbe5c9-79e5-4247-ae2c-ff27f7e0ae40" />
-
-<p align="center">
-  <img src="docs/images/erd.png" width="820" alt="데이터베이스 ERD"/><br/
-</p>
 
 ---
 
@@ -122,7 +110,7 @@
 | 레포 | 설명 | 주요 모듈 |
 |------|------|-----------|
 | **Backend** | Spring Boot API 서버 | `com.factcheck`(기사 분석) + `com.factcheck.youtube`(여론 분석) |
-| **AI 엔진** | Flask 분석 서버 | `routes/`(analyze·status), `services/`(analyzer·summarizer·labeler·factcheck·cache) |
+| **AI 엔진** | FastAPI 분석 서버 (Flask에서 마이그레이션) | `routes/`(analyze·status), `services/`(analyzer·summarizer·labeler·factcheck·cache) |
 | **감정분석 모델** | RoBERTa 파인튜닝/배포 | `src/train/`, `models/sentiment_3class/` |
 | **Frontend** | React 웹 | 분석 결과 시각화 |
 | **Chrome Extension** | 크롬 확장 | 페이지 내 분석 요청 |
@@ -133,19 +121,16 @@
 
 # Part 2. 리팩토링 & 트러블슈팅
 
-> 측정 → 개선 → 재측정 과정을 반복
-> 모든 성능 수치는 학습 결과가 아니라 **운영 환경 부하 테스트** 기반.
+> 측정 → 개선 → 재측정 과정을 반복했습니다.
+> 성능 수치는 **EC2 부하 테스트**와 **로컬 재현 실험**으로 측정했으며, 항목마다 측정 환경을 함께 적었습니다.
 
 ### 모니터링 기반 측정
 Prometheus + Grafana로 JVM 힙 · HikariCP 커넥션풀 · 스레드풀 큐 · AI 지연을 상시 관측하고, **모든 개선의 before/after 근거**로 사용했습니다.
 
-<!-- 📷 Grafana 대시보드 자리 → docs/images/grafana-overview.png -->
 <p align="center">
-  <img src="docs/images/grafana-overview.png" width="760" alt="Grafana 모니터링 대시보드"/><br/>
-  <sub>▲ Grafana 대시보드 —<img width="3430" height="1555" alt="image" src="https://github.com/user-attachments/assets/2c795130-1e4a-4f09-bb63-fa5ebece2977" />
-    <img width="391" height="177" alt="image" src="https://github.com/user-attachments/assets/fb598b3d-ada6-4d32-ae92-eef4b613c308" />
-
-</sub>
+  <img width="760" alt="Grafana 대시보드" src="https://github.com/user-attachments/assets/2c795130-1e4a-4f09-bb63-fa5ebece2977" /><br/>
+<img width="391" alt="Grafana 대시보드" src="https://github.com/user-attachments/assets/fb598b3d-ada6-4d32-ae92-eef4b613c308" /><br/>
+<sub>▲ Grafana 대시보드</sub>
 </p>
 
 ---
@@ -159,10 +144,9 @@ Prometheus + Grafana로 JVM 힙 · HikariCP 커넥션풀 · 스레드풀 큐 · 
 | **검증 · 결과** | GPT 3~10초 응답에도 타임아웃 없이 요청 수락 · 최대 8건 병렬 처리 · 중복 URL GPT 호출 0회 · 인스턴스 장애 시 무중단 운영 |
 | **사용자 가치** | 요청이 몰려도 화면이 멈추지 않고 즉시 접수되며, 분석된 기사는 바로 열린다 |
 
-<!-- 📷 AS-IS/TO-BE 구조도 자리 → docs/images/async-asis-tobe.png -->
 <p align="center">
-  <img src="docs/images/async-asis-tobe.png" width="760" alt="동기 → 비동기·분산 구조 AS-IS / TO-BE"/><br/>
-  <sub>▲ AS-IS → TO-BE 구조도 — <code>docs/images/async-asis-tobe.png</code> (이미지 추가 예정)</sub>
+  <img src="benchmarks/async-thread-accumulation/async-latency-before-after.png" width="820" alt="동기 / 비동기 응답시간 before / after"/><br/>
+  <sub>▲ 동기 → 비동기 전환 전/후 응답시간 (로컬 재현 서버 · 동시 60건 · AI 응답 5초 모사)</sub>
 </p>
 
 ---
@@ -173,13 +157,12 @@ Prometheus + Grafana로 JVM 힙 · HikariCP 커넥션풀 · 스레드풀 큐 · 
 |------|------|
 | **문제 · 측정** | **경계 결함** — `@Async`+`@Transactional` 메서드가 AI HTTP 호출(3~10초) 내내 **DB 커넥션 점유** → 부하 시 HikariCP 고갈. **프록시 함정** — 같은 클래스의 `@Transactional` 메서드를 **자기호출**해 프록시가 우회되어 트랜잭션 미적용(잠복) |
 | **대안 → 채택** | ❌ pool size 증설(점유 시간은 그대로 — 과거 튜닝 삽질의 근본 원인) → ✅ **트랜잭션 경계를 상태 업데이트(짧은 tx)로 축소**하고 **HTTP 호출은 트랜잭션 밖**에서 수행. 상태 쓰기를 `REQUIRES_NEW` 별도 빈으로 분리해 자기호출·경계를 동시 해소 |
-| **검증 · 결과 (JMeter 500스레드 · 5,000요청)** | 에러율 **8.58% → 0.00%** · HikariCP pending **98 → 0** · p95 **23ms** |
+| **검증 · 결과** | **EC2 부하 테스트** (JMeter 500스레드 · 5,000요청 · MOCK_MODE): 에러율 **8.58% → 0.00%** · 개선 후 p95 **23ms**<br/>**로컬 재현** (분석 요청 108건 동시 · AI 응답 10초 모사): HikariCP pending 최대 **98 → 0** |
 | **사용자 가치** | 트래픽이 몰려도 커넥션 고갈로 인한 전면 지연·실패 없이 정상 처리된다 |
 
-<!-- 실제 벤치마크 차트 (파일 존재 → 바로 표시됨) -->
 <p align="center">
-  <img src="Advance-Capstone-Backend/benchmarks/phase8-hikaricp/phase8-hikaricp-before-after.png" width="820" alt="HikariCP pending before / after"/><br/>
-  <sub>▲ 트랜잭션 경계 정리 전/후 — HikariCP pending & 에러율 (실측 차트)</sub>
+  <img src="benchmarks/phase8-hikaricp/phase8-hikaricp-before-after.png" width="820" alt="HikariCP pending before / after"/><br/>
+  <sub>▲ 트랜잭션 경계 정리 전/후 HikariCP 커넥션 변화 (로컬 재현)</sub>
 </p>
 
 ---
@@ -193,11 +176,16 @@ Prometheus + Grafana로 JVM 힙 · HikariCP 커넥션풀 · 스레드풀 큐 · 
 | **검증 · 결과 (장애 주입)** | 결과 유실 0건 · 중복 콜백 500 0건 · "분석 중" stuck 제거. Spring 다운 중 분석 완료 → 복구 후 재시도 전달 성공 관찰 |
 | **사용자 가치** | "분석 중"에서 멈추는 화면이 사라지고, 서버가 잠시 흔들려도 결과가 유실되지 않는다 |
 
-<!-- 📷 콜백 파이프라인 흐름도 자리 → docs/images/callback-flow.png -->
-<p align="center">
-  <img src="docs/images/callback-flow.png" width="760" alt="멱등·CAS·스위퍼 콜백 파이프라인 흐름도"/><br/>
-  <sub>▲ 콜백 파이프라인 흐름도 — <code>docs/images/callback-flow.png</code> (이미지 추가 예정)</sub>
-</p>
+```mermaid
+flowchart LR
+    AI["AI 엔진<br/>분석 완료"] -->|결과 콜백| CB["Spring 콜백 수신"]
+    AI -.->|"실패 시 재시도<br/>1s → 2s → 4s"| CB
+    CB --> ID{"이미 저장된<br/>결과인가?"}
+    ID -->|예| SKIP["중복 저장 안 함<br/>(멱등 가드 · UNIQUE)"]
+    ID -->|아니오| SAVE["결과 저장"]
+    SAVE --> CAS["조건부 UPDATE (CAS)<br/>상태를 DONE으로 전이"]
+    SW["재조정 스위퍼"] -->|"멈춘 분석 정리"| CAS
+```
 
 ---
 
@@ -210,12 +198,6 @@ Prometheus + Grafana로 JVM 힙 · HikariCP 커넥션풀 · 스레드풀 큐 · 
 | **검증 · 결과** | OSIV 경고 소멸 · 캐시/업로드 주기 정리 동작 · 실분석 e2e 통과 *(힙덤프 정밀 분석은 진행 중)* |
 | **사용자 가치** | 장시간 운영해도 메모리 고갈로 인한 서비스 중단 없이 안정적으로 동작한다 |
 
-<!-- 📷 메모리 개선 전/후 자리 → docs/images/memory-before-after.png -->
-<p align="center">
-  <img src="docs/images/memory-before-after.png" width="760" alt="메모리 제한 적용 전/후"/><br/>
-  <sub>▲ 메모리 개선 전/후 — <code>docs/images/memory-before-after.png</code> (이미지 추가 예정)</sub>
-</p>
-
 ---
 
 ## 리팩토링 요약 (Before / After)
@@ -223,15 +205,10 @@ Prometheus + Grafana로 JVM 힙 · HikariCP 커넥션풀 · 스레드풀 큐 · 
 | 항목 | Before | After | 측정 |
 |------|--------|-------|------|
 | AI 분석 응답 시간 | 약 29초 | 약 14초 | 파이프라인 병렬화 · Model Tiering |
-| 부하 시 에러율 | 8.58% | **0.00%** | JMeter 500스레드 · 5,000요청 |
-| HikariCP pending | 98 | **0** | 트랜잭션 경계 축소 |
-| 응답 p95 | — | 23ms | EC2 실측 |
+| 부하 시 에러율 | 8.58% | **0.00%** | EC2 · JMeter 500스레드 · 5,000요청 · MOCK_MODE |
+| HikariCP pending (최대) | 98 | **0** | 로컬 재현 · 108건 동시 요청 |
+| 응답 p95 | — | 23ms | EC2 · JMeter 500스레드 · MOCK_MODE |
 | 콜백 결과 유실 | 간헐 발생 | **0건** | 멱등 + 재시도 + 장애 주입 검증 |
-| DB 조회 | N+1 발생 | fetch join 제거 | 쿼리 로그 · EXPLAIN |
+| DB 조회 | N+1 발생 | fetch join으로 해소 | 쿼리 로그 · EXPLAIN |
 
-> ⚠️ 위 수치의 측정 환경(인스턴스 스펙 · MOCK_MODE · 동시 사용자 수)과 검증 기준은 [`benchmark-method.md`](./Advance-Capstone-Backend/docs/benchmark-method.md)에 명시되어 있습니다.
-
----
-
-<br/>
-
+> ⚠️ 위 수치의 측정 환경(인스턴스 스펙 · MOCK_MODE · 동시 사용자 수)과 검증 기준은 [`benchmark-method.md`](docs/benchmark-method.md)에 명시되어 있습니다.
